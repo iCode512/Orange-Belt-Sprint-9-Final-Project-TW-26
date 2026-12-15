@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to My Sketchbook</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Handwritten & Clean Serif/Sans pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --paper-bg: #faf6ee;
+      --paper-card: #fffdf8;
+      --ink-dark: #2c2825;
+      --ink-muted: #635b52;
+      --pencil-gray: #4a453e;
+      --sage-accent: #7fa087;
+      --periwinkle-accent: #8c9ed4;
+      --terracotta-accent: #d48973;
+      --gold-accent: #d9b25f;
+      --line-blue: rgba(140, 168, 204, 0.25);
+      --margin-red: rgba(214, 114, 114, 0.35);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--paper-bg);
+      color: var(--ink-dark);
+      background-image: 
+        radial-gradient(rgba(130, 115, 95, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(130, 115, 95, 0.05) 1px, #faf6ee 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      overflow-x: hidden;
+    }
+
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    .font-sketch {
+      font-family: 'Patrick Hand', cursive;
+    }
+
+    /* Authentic Sketchbook Lined Paper Effect */
+    .sketchbook-page {
+      background-color: var(--paper-card);
+      background-image: 
+        linear-gradient(90deg, transparent 48px, var(--margin-red) 48px, var(--margin-red) 50px, transparent 50px),
+        repeating-linear-gradient(transparent, transparent 31px, var(--line-blue) 31px, var(--line-blue) 32px);
+      box-shadow: 
+        0 12px 32px -8px rgba(44, 40, 37, 0.12),
+        0 2px 6px rgba(44, 40, 37, 0.06),
+        inset 0 0 40px rgba(235, 224, 203, 0.45);
+      border: 1px solid rgba(180, 165, 142, 0.45);
+      position: relative;
+    }
+
+    /* Dot Grid Sketchbook Paper */
+    .dot-grid-paper {
+      background-color: var(--paper-card);
+      background-image: radial-gradient(#c7bca9 1.15px, transparent 1.15px);
+      background-size: 20px 20px;
+      box-shadow: 
+        0 10px 28px -6px rgba(44, 40, 37, 0.1),
+        inset 0 0 30px rgba(235, 224, 203, 0.35);
+      border: 1px solid rgba(180, 165, 142, 0.45);
+    }
+
+    /* Washi Tape Strip */
+    .washi-tape {
+      position: absolute;
+      height: 26px;
+      width: 105px;
+      background: rgba(154, 184, 161, 0.48);
+      backdrop-filter: blur(1px);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      z-index: 10;
+      clip-path: polygon(3% 0%, 97% 2%, 100% 98%, 0% 95%);
+    }
+    .washi-tape-peach {
+      background: rgba(226, 165, 143, 0.48);
+    }
+    .washi-tape-blue {
+      background: rgba(151, 173, 222, 0.48);
+    }
+
+    /* Hand-drawn irregular border */
+    .sketch-border {
+      border: 2px solid #3c3631;
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    }
+
+    .sketch-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .sketch-card:hover {
+      transform: translateY(-4px) rotate(-0.4deg);
+      box-shadow: 0 16px 30px -10px rgba(44, 40, 37, 0.18);
+    }
+
+    /* Memory Card Flip 3D Styles */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .card-flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(2deg); }
+    }
+    .animate-doodle {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#d7e5da] selection:text-[#2c2825]">
+
+  <!-- =========================================================
+       STICKY NAVIGATION BAR
+       ========================================================= -->
+  <header class="sticky top-0 z-50 bg-[#faf6ee]/92 backdrop-blur-md border-b border-[#dcd2c0] shadow-sm">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Circular Logo with Pencil Inside -->
+      <a href="#home" class="group flex items-center gap-3 focus:outline-none" aria-label="Sketchbook Home">
+        <div class="w-12 h-12 rounded-full bg-[#fffdf8] border-2 border-[#3c3631] shadow-[2px_3px_0px_#3c3631] flex items-center justify-center transition-transform duration-300 group-hover:rotate-[-8deg] group-hover:scale-105">
+          <!-- Detailed Pencil SVG inside Circular Logo -->
+          <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Pencil Body -->
+            <g transform="rotate(-42 24 24)">
+              <!-- Eraser -->
+              <rect x="20" y="5" width="8" height="5" rx="1.5" fill="#e5989b" stroke="#2c2825" stroke-width="1.8"/>
+              <!-- Metal Ferrule -->
+              <rect x="20" y="10" width="8" height="3.5" fill="#cbd5e1" stroke="#2c2825" stroke-width="1.8"/>
+              <!-- Wooden Shaft -->
+              <rect x="20" y="13.5" width="8" height="20" fill="#f2c14e" stroke="#2c2825" stroke-width="1.8"/>
+              <line x1="22.7" y1="13.5" x2="22.7" y2="33.5" stroke="#2c2825" stroke-width="1.1"/>
+              <line x1="25.3" y1="13.5" x2="25.3" y2="33.5" stroke="#2c2825" stroke-width="1.1"/>
+              <!-- Sharpened Wood Cone -->
+              <polygon points="20,33.5 28,33.5 24,42.5" fill="#f3d5b5" stroke="#2c2825" stroke-width="1.8" stroke-linejoin="round"/>
+              <!-- Graphite Tip -->
+              <polygon points="22.5,39.2 25.5,39.2 24,42.8" fill="#2c2825"/>
+            </g>
+            <!-- Tiny sketch stroke under tip -->
+            <path d="M12 39 Q17 37, 21 39.5" stroke="#7fa087" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="font-hand text-2xl sm:text-3xl font-bold tracking-wide text-[#2c2825] hidden sm:inline">My Sketchbook</span>
+      </a>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl border-2 border-[#3c3631] bg-[#fffdf8] text-[#2c2825] shadow-[2px_2px_0px_#3c3631] active:translate-y-0.5" aria-label="Toggle Navigation">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+
+      <!-- Navbar Buttons for Each Slide/Section -->
+      <div id="nav-links" class="hidden md:flex flex-wrap items-center gap-2 lg:gap-2.5 w-full md:w-auto pt-2 md:pt-0">
+        <a href="#home" class="nav-pill px-3.5 py-1.5 rounded-full font-sketch text-lg text-[#2c2825] bg-[#fffdf8] border border-[#b9ae9c] hover:bg-[#e5efe7] hover:border-[#3c3631] transition">
+          About this sketchbook
+        </a>
+        <a href="#about-me" class="nav-pill px-3.5 py-1.5 rounded-full font-sketch text-lg text-[#2c2825] bg-[#fffdf8] border border-[#b9ae9c] hover:bg-[#e5efe7] hover:border-[#3c3631] transition">
+          About me
+        </a>
+        <a href="#gallery" class="nav-pill px-3.5 py-1.5 rounded-full font-sketch text-lg text-[#2c2825] bg-[#fffdf8] border border-[#b9ae9c] hover:bg-[#e5efe7] hover:border-[#3c3631] transition">
+          My art gallery
+        </a>
+        <a href="#ideas" class="nav-pill px-3.5 py-1.5 rounded-full font-sketch text-lg text-[#2c2825] bg-[#fffdf8] border border-[#b9ae9c] hover:bg-[#e5efe7] hover:border-[#3c3631] transition">
+          Find an art idea
+        </a>
+        <a href="#mini-game" class="nav-pill px-3.5 py-1.5 rounded-full font-sketch text-lg text-[#2c2825] bg-[#f4ebdc] border border-[#3c3631] shadow-[2px_2px_0px_#3c3631] hover:bg-[#e5efe7] transition">
+          Mini game
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-20 sm:space-y-28">
+
+    <!-- =========================================================
+         1. TITLE / HOME PAGE (HERO SECTION)
+         - Title: "Welcome to my sketchbook"
+         - Looping realistic hand + pencil drawing a detailed flower
+         - No buttons, no extra badges, no panda/book/flower/palette icons
+         ========================================================= -->
+    <section id="home" class="scroll-mt-24">
+      <div class="dot-grid-paper rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
+        <!-- Decorative Corner Washi Tapes -->
+        <div class="washi-tape -top-2 left-8 -rotate-6"></div>
+        <div class="washi-tape washi-tape-peach -top-2 right-10 rotate-6"></div>
+
+        <!-- Spiral Notebook Binding Rings on Left Edge (Desktop) -->
+        <div class="hidden lg:flex flex-col justify-between py-12 absolute left-3 top-0 bottom-0 pointer-events-none" aria-hidden="true">
+          <span class="w-4 h-4 rounded-full bg-[#e6decb] border border-[#9e927f] shadow-inner"></span>
+          <span class="w-4 h-4 rounded-full bg-[#e6decb] border border-[#9e927f] shadow-inner"></span>
+          <span class="w-4 h-4 rounded-full bg-[#e6decb] border border-[#9e927f] shadow-inner"></span>
+          <span class="w-4 h-4 rounded-full bg-[#e6decb] border border-[#9e927f] shadow-inner"></span>
+          <span class="w-4 h-4 rounded-full bg-[#e6decb] border border-[#9e927f] shadow-inner"></span>
+          <span class="w-4 h-4 rounded-full bg-[#e6decb] border border-[#9e927f] shadow-inner"></span>
+          <span class="w-4 h-4 rounded-full bg-[#e6decb] border border-[#9e927f] shadow-inner"></span>
+        </div>
+
+        <div class="text-center max-w-3xl mx-auto mb-6">
+          <h1 class="font-hand text-5xl sm:text-6xl md:text-7xl font-bold text-[#2c2825] tracking-tight leading-tight">
+            Welcome to my sketchbook
+          </h1>
+          <div class="w-48 h-1.5 mx-auto mt-3 rounded-full bg-[#7fa087]/50"></div>
+        </div>
+
+        <!-- Live Interactive/Looping Hand Drawing a Detailed Flower Canvas -->
+        <div class="relative max-w-2xl mx-auto bg-[#fffef9] rounded-2xl border-2 border-[#3c3631]/80 shadow-inner overflow-hidden">
+          <canvas id="flower-drawing-canvas" class="w-full block" style="height: 430px;"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. ABOUT ME SECTION
+         - Authentic lined sketchbook page with doodles on the page
+         - Favorite color, Favorite animal, Favorite thing to draw
+         - Extracurriculars: Golf, swimming, violin, and piano
+         - Highlights: Animal drawing, Doodle, Flowers/garden drawing
+         - NO purple dreams drawing section
+         ========================================================= -->
+    <section id="about-me" class="scroll-mt-24">
+      <div class="sketchbook-page rounded-3xl p-6 sm:p-10 md:p-14 relative overflow-hidden">
+        <!-- Washi Tape -->
+        <div class="washi-tape washi-tape-blue -top-2 left-1/2 -translate-x-1/2 rotate-1"></div>
+
+        <!-- Scattered Hand-Drawn Page Doodles (Stars, Swirls, Leaves, Music Notes) -->
+        <svg class="w-14 h-14 text-[#7fa087] absolute top-6 right-6 animate-doodle pointer-events-none opacity-80" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M32 8 L36 24 L52 28 L36 32 L32 48 L28 32 L12 28 L28 24 Z"/>
+          <circle cx="50" cy="14" r="2.5"/>
+          <circle cx="14" cy="46" r="2"/>
+        </svg>
+
+        <svg class="w-16 h-16 text-[#d48973] absolute bottom-5 left-14 pointer-events-none opacity-75" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M12 44 C18 22, 42 20, 48 12 C46 30, 34 46, 12 44 Z"/>
+          <path d="M12 44 C24 34, 34 26, 48 12"/>
+        </svg>
+
+        <svg class="w-14 h-14 text-[#8c9ed4] absolute bottom-6 right-8 pointer-events-none opacity-80" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M22 46 V18 L44 13 V41"/>
+          <circle cx="17" cy="46" r="5"/>
+          <circle cx="39" cy="41" r="5"/>
+        </svg>
+
+        <!-- Header -->
+        <div class="pl-8 sm:pl-10 mb-8">
+          <h2 class="font-hand text-4xl sm:text-5xl font-bold text-[#2c2825] mt-1">About Me</h2>
+          <p class="font-sketch text-xl text-[#5c5349] mt-2 max-w-2xl">
+            Welcome to my personal notebook! Every page here is filled with pencil sketches, nature studies, and small everyday moments brought to life on paper.
+          </p>
+        </div>
+
+        <!-- Main Sketchbook Grid -->
+        <div class="pl-8 sm:pl-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Favorite Color -->
+          <div class="bg-[#fffdf9]/95 sketch-border p-5 shadow-sm flex items-start gap-4">
+            <div class="w-14 h-14 rounded-2xl shrink-0 border-2 border-[#3c3631] bg-gradient-to-br from-[#9ec2a6] via-[#b8d4be] to-[#98addb] shadow-inner flex items-center justify-center">
+              <span class="font-hand text-white text-xl font-bold drop-shadow">✿</span>
+            </div>
+            <div>
+              <h3 class="font-hand text-2xl font-bold text-[#2c2825]">Favorite Color</h3>
+              <p class="font-sketch text-lg text-[#4f473e] mt-0.5">
+                Soft Sage Green &amp; Pastel Periwinkle — peaceful, natural tones that remind me of spring gardens and clear skies.
+              </p>
+            </div>
+          </div>
+
+          <!-- Favorite Animal -->
+          <div class="bg-[#fffdf9]/95 sketch-border p-5 shadow-sm flex items-start gap-4">
+            <div class="w-14 h-14 rounded-2xl shrink-0 border-2 border-[#3c3631] bg-[#f6efe2] flex items-center justify-center">
+              <!-- Minimal hand-drawn panda face doodle -->
+              <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" stroke="#2c2825" stroke-width="2">
+                <circle cx="13" cy="14" r="5" fill="#2c2825"/>
+                <circle cx="35" cy="14" r="5" fill="#2c2825"/>
+                <circle cx="24" cy="26" r="14" fill="#fffdf8"/>
+                <ellipse cx="18.5" cy="24" rx="3.5" ry="4.5" transform="rotate(-15 18.5 24)" fill="#2c2825"/>
+                <ellipse cx="29.5" cy="24" rx="3.5" ry="4.5" transform="rotate(15 29.5 24)" fill="#2c2825"/>
+                <circle cx="19" cy="23" r="1.2" fill="#fff"/>
+                <circle cx="29" cy="23" r="1.2" fill="#fff"/>
+                <ellipse cx="24" cy="29.5" rx="2.2" ry="1.5" fill="#2c2825"/>
+                <path d="M21 33 Q24 35.5 27 33" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-hand text-2xl font-bold text-[#2c2825]">Favorite Animal</h3>
+              <p class="font-sketch text-lg text-[#4f473e] mt-0.5">
+                Giant Pandas! I love sketching their fluffy fur textures, gentle expressions, and bamboo forest habitats.
+              </p>
+            </div>
+          </div>
+
+          <!-- Favorite Thing to Draw -->
+          <div class="bg-[#fffdf9]/95 sketch-border p-5 shadow-sm flex items-start gap-4">
+            <div class="w-14 h-14 rounded-2xl shrink-0 border-2 border-[#3c3631] bg-[#eef5ef] flex items-center justify-center">
+              <svg viewBox="0 0 48 48" class="w-9 h-9" fill="none" stroke="#2c2825" stroke-width="2" stroke-linecap="round">
+                <circle cx="24" cy="20" r="4" fill="#e9c46a"/>
+                <path d="M24 16 C21 8, 27 8, 24 16"/>
+                <path d="M28 20 C36 17, 36 23, 28 20"/>
+                <path d="M24 24 C27 32, 21 32, 24 24"/>
+                <path d="M20 20 C12 23, 12 17, 20 20"/>
+                <path d="M24 24 V41"/>
+                <path d="M24 34 Q31 30 33 35 Q28 38 24 34"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-hand text-2xl font-bold text-[#2c2825]">Favorite Thing to Draw</h3>
+              <p class="font-sketch text-lg text-[#4f473e] mt-0.5">
+                Blooming botanical flowers, expressive animals, and peaceful scenic landscapes filled with fine pen details.
+              </p>
+            </div>
+          </div>
+
+          <!-- Extracurriculars: Golf, Swimming, Violin, Piano -->
+          <div class="bg-[#fffdf9]/95 sketch-border p-5 shadow-sm">
+            <h3 class="font-hand text-2xl font-bold text-[#2c2825] mb-2.5">Extracurriculars &amp; Hobbies</h3>
+            <div class="grid grid-cols-2 gap-2.5 font-sketch text-lg">
+              <div class="flex items-center gap-2 bg-[#f7f3ea] px-3 py-1.5 rounded-xl border border-[#d6ccb9]">
+                <span class="text-xl" aria-hidden="true">⛳</span>
+                <span>Golf</span>
+              </div>
+              <div class="flex items-center gap-2 bg-[#eef4f8] px-3 py-1.5 rounded-xl border border-[#c7d6e2]">
+                <span class="text-xl" aria-hidden="true">🏊</span>
+                <span>Swimming</span>
+              </div>
+              <div class="flex items-center gap-2 bg-[#f8efe9] px-3 py-1.5 rounded-xl border border-[#e0cbbd]">
+                <span class="text-xl" aria-hidden="true">🎻</span>
+                <span>Violin</span>
+              </div>
+              <div class="flex items-center gap-2 bg-[#f1f0f8] px-3 py-1.5 rounded-xl border border-[#cfcce0]">
+                <span class="text-xl" aria-hidden="true">🎹</span>
+                <span>Piano</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. MY ART GALLERY SECTION
+         - 1. "Animal Drawings" -> Detailed Panda Drawing
+         - 2. "Doodle Section" -> Detailed Landscape Doodle
+         - 3. "Flower Garden" -> Detailed realistic flower facing toward viewer
+         ========================================================= -->
+    <section id="gallery" class="scroll-mt-24">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="font-hand text-4xl sm:text-5xl font-bold text-[#2c2825] mt-1">My Art Gallery</h2>
+        <p class="font-sketch text-xl text-[#5c5349] mt-2">
+          Click any sketchbook frame to inspect the fine pencil lines and ink shading up close.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- CARD 1: ANIMAL DRAWINGS (Detailed Panda Drawing) -->
+        <article onclick="openLightbox('panda')" class="sketch-card cursor-pointer bg-[#fffdf8] rounded-3xl p-5 border-2 border-[#3c3631] shadow-[4px_5px_0px_#3c3631] relative flex flex-col">
+          <div class="washi-tape -top-3 left-1/2 -translate-x-1/2 -rotate-2"></div>
+          <div class="aspect-square w-full rounded-2xl bg-[#fbf8f1] border border-[#d6ccb9] overflow-hidden p-3 flex items-center justify-center">
+            <!-- Detailed Pencil & Ink Giant Panda Illustration -->
+            <svg id="art-panda-svg" viewBox="0 0 320 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="graphite-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                  <line x1="0" y1="0" x2="0" y2="6" stroke="#2c2825" stroke-width="1.1" stroke-opacity="0.35"/>
+                </pattern>
+                <radialGradient id="paper-vignette" cx="50%" cy="50%" r="55%">
+                  <stop offset="60%" stop-color="#fffdf8" stop-opacity="0"/>
+                  <stop offset="100%" stop-color="#e8dec8" stop-opacity="0.6"/>
+                </radialGradient>
+              </defs>
+              <rect width="320" height="320" fill="url(#paper-vignette)"/>
+              
+              <!-- Background Bamboo Stalks & Leaves (Graphite Sketch) -->
+              <g stroke="#4a5d4e" stroke-width="1.6" fill="none" opacity="0.75">
+                <!-- Left Bamboo -->
+                <path d="M42 300 L48 20 M54 300 L60 20"/>
+                <path d="M44 230 Q51 233 58 230 M46 155 Q53 158 60 155 M47 85 Q54 88 61 85" stroke-width="2.2"/>
+                <path d="M46 155 Q22 142 14 152 Q28 160 46 155" fill="#7fa087" fill-opacity="0.25"/>
+                <path d="M59 115 Q84 100 94 110 Q78 120 59 115" fill="#7fa087" fill-opacity="0.25"/>
+                <!-- Right Bamboo -->
+                <path d="M268 300 L262 25 M279 300 L273 25"/>
+                <path d="M264 210 Q271 213 277 210 M263 130 Q270 133 276 130" stroke-width="2.2"/>
+                <path d="M263 130 Q238 115 228 126 Q244 135 263 130" fill="#7fa087" fill-opacity="0.25"/>
+                <path d="M276 175 Q298 162 308 172 Q292 182 276 175" fill="#7fa087" fill-opacity="0.25"/>
+              </g>
+
+              <!-- Panda Shoulders & Body Fur -->
+              <path d="M68 295 C64 242, 92 208, 128 202 L192 202 C228 208, 256 242, 252 295 Z" fill="#2c2825" stroke="#1f1c19" stroke-width="2.5"/>
+              <!-- White Chest Fur Patch with Sketch Strokes -->
+              <path d="M118 205 Q160 245 202 205 Q194 268 160 274 Q126 268 118 205 Z" fill="#faf6ee" stroke="#2c2825" stroke-width="1.8"/>
+              <path d="M138 228 L142 242 M160 232 L160 248 M182 228 L178 242" stroke="#7d7468" stroke-width="1.3" stroke-linecap="round"/>
+
+              <!-- Panda Ears with Fur Texture -->
+              <g fill="#2c2825" stroke="#1f1c19" stroke-width="2.2">
+                <path d="M92 112 C74 86, 98 62, 122 82 C128 88, 128 98, 122 104 Z"/>
+                <path d="M228 112 C246 86, 222 62, 198 82 C192 88, 192 98, 198 104 Z"/>
+              </g>
+              <!-- Ear Inner Fur Highlights -->
+              <path d="M98 92 Q106 82 114 90" stroke="#787168" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <path d="M222 92 Q214 82 206 90" stroke="#787168" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+              <!-- Panda Head Base -->
+              <path d="M92 152 C90 104, 122 82, 160 82 C198 82, 230 104, 228 152 C226 196, 198 214, 160 214 C122 214, 94 196, 92 152 Z" fill="#fffdf8" stroke="#2c2825" stroke-width="2.6"/>
+              
+              <!-- Graphite Cheek & Chin Shading -->
+              <path d="M96 164 C102 192, 125 208, 160 210 C195 208, 218 192, 224 164 C214 188, 192 200, 160 200 C128 200, 106 188, 96 164 Z" fill="url(#graphite-hatch)"/>
+
+              <!-- Fur Edge Hatching around Cheeks & Crown -->
+              <g stroke="#2c2825" stroke-width="1.4" stroke-linecap="round">
+                <path d="M148 82 L146 76 M156 81 L156 74 M164 81 L165 74 M172 82 L175 76"/>
+                <path d="M91 146 L84 148 M91 154 L83 158 M93 162 L86 167"/>
+                <path d="M229 146 L236 148 M229 154 L237 158 M227 162 L234 167"/>
+              </g>
+
+              <!-- Distinctive Panda Eye Patches -->
+              <path d="M114 142 C110 124, 128 114, 143 125 C151 131, 150 149, 139 157 C127 165, 117 156, 114 142 Z" fill="#2c2825"/>
+              <path d="M206 142 C210 124, 192 114, 177 125 C169 131, 170 149, 181 157 C193 165, 203 156, 206 142 Z" fill="#2c2825"/>
+
+              <!-- Detailed Expressive Eyes -->
+              <circle cx="134" cy="139" r="6.5" fill="#fffdf8"/>
+              <circle cx="135" cy="139" r="4.2" fill="#1c1917"/>
+              <circle cx="133.2" cy="137.2" r="1.7" fill="#ffffff"/>
+              <circle cx="136.5" cy="140.5" r="0.8" fill="#ffffff"/>
+
+              <circle cx="186" cy="139" r="6.5" fill="#fffdf8"/>
+              <circle cx="185" cy="139" r="4.2" fill="#1c1917"/>
+              <circle cx="183.5" cy="137.2" r="1.7" fill="#ffffff"/>
+              <circle cx="186.8" cy="140.5" r="0.8" fill="#ffffff"/>
+
+              <!-- Soft Bridge of Nose Shading -->
+              <path d="M153 136 Q160 133 167 136" stroke="#8c8275" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+
+              <!-- Detailed Nose & Muzzle -->
+              <path d="M150 165 C150 159, 170 159, 170 165 C170 170, 164 175, 160 175 C156 175, 150 170, 150 165 Z" fill="#2c2825"/>
+              <ellipse cx="157" cy="163" rx="3" ry="1.2" fill="#8c8275"/>
+              <!-- Mouth & Chin Lines -->
+              <path d="M160 175 V183 M147 181 Q154 188 160 183 Q166 188 173 181" stroke="#2c2825" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M152 192 Q160 195 168 192" stroke="#7d7468" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+
+              <!-- Bamboo Shoot Held in Paws -->
+              <g transform="rotate(-14 160 256)">
+                <rect x="108" y="248" width="108" height="11" rx="3" fill="#b7cfb9" stroke="#2c2825" stroke-width="2"/>
+                <line x1="142" y1="248" x2="142" y2="259" stroke="#2c2825" stroke-width="2"/>
+                <line x1="178" y1="248" x2="178" y2="259" stroke="#2c2825" stroke-width="2"/>
+                <path d="M178 248 Q192 234 205 241 Q191 249 178 248 Z" fill="#7fa087" stroke="#2c2825" stroke-width="1.6"/>
+              </g>
+              <!-- Panda Paws Holding Bamboo -->
+              <ellipse cx="132" cy="256" rx="18" ry="14" fill="#2c2825" stroke="#1f1c19" stroke-width="2"/>
+              <ellipse cx="188" cy="249" rx="18" ry="14" fill="#2c2825" stroke="#1f1c19" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="pt-4 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <h3 class="font-hand text-3xl font-bold text-[#2c2825]">Animal Drawings</h3>
+                <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#eef4ef] text-[#4c6b53] border border-[#bfd3c3]">Graphite &amp; Ink</span>
+              </div>
+              <p class="font-sketch text-lg text-[#5c5349] mt-1.5">
+                Detailed giant panda portrait shaded with crosshatched fur textures and delicate bamboo foliage.
+              </p>
+            </div>
+            <span class="font-sketch text-sm text-[#7fa087] font-bold mt-3 inline-block">Click to view full study →</span>
+          </div>
+        </article>
+
+        <!-- CARD 2: DOODLE SECTION (Detailed Landscape Doodle) -->
+        <article onclick="openLightbox('landscape')" class="sketch-card cursor-pointer bg-[#fffdf8] rounded-3xl p-5 border-2 border-[#3c3631] shadow-[4px_5px_0px_#3c3631] relative flex flex-col">
+          <div class="washi-tape washi-tape-blue -top-3 left-1/2 -translate-x-1/2 rotate-1"></div>
+          <div class="aspect-square w-full rounded-2xl bg-[#fbf8f1] border border-[#d6ccb9] overflow-hidden p-3 flex items-center justify-center">
+            <!-- Detailed Fine-Liner Landscape Doodle (Sunset Valley, Mountains, Winding River, Pines) -->
+            <svg id="art-landscape-svg" viewBox="0 0 320 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="sunset-sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#dfe6f7"/>
+                  <stop offset="55%" stop-color="#f9ebd2"/>
+                  <stop offset="100%" stop-color="#f3d5c0"/>
+                </linearGradient>
+              </defs>
+              <!-- Sketch Frame Inner Border -->
+              <rect x="10" y="10" width="300" height="300" rx="14" fill="url(#sunset-sky)" stroke="#2c2825" stroke-width="2.2"/>
+
+              <!-- Sun & Radiating Hand-Drawn Doodle Sunbeams -->
+              <circle cx="160" cy="118" r="28" fill="#fff7dc" stroke="#2c2825" stroke-width="2"/>
+              <g stroke="#2c2825" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 4">
+                <line x1="160" y1="78" x2="160" y2="42"/>
+                <line x1="128" y1="90" x2="102" y2="62"/>
+                <line x1="192" y1="90" x2="218" y2="62"/>
+                <line x1="118" y1="118" x2="80" y2="118"/>
+                <line x1="202" y1="118" x2="240" y2="118"/>
+              </g>
+
+              <!-- Swirling Doodle Clouds & Birds -->
+              <path d="M40 68 Q48 56 60 62 Q70 52 82 62 Q94 60 96 70 Q70 74 40 68 Z" fill="#fffdf8" stroke="#2c2825" stroke-width="1.6"/>
+              <path d="M214 54 Q224 44 236 50 Q246 42 258 52 Q268 52 270 60 Q240 62 214 54 Z" fill="#fffdf8" stroke="#2c2825" stroke-width="1.6"/>
+              <path d="M114 56 Q119 51 124 56 Q129 51 134 56" fill="none" stroke="#2c2825" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M184 44 Q188 40 192 44 Q196 40 200 44" fill="none" stroke="#2c2825" stroke-width="1.5" stroke-linecap="round"/>
+
+              <!-- Distant Mountain Range with Ridge Hatching -->
+              <path d="M10 165 L68 102 L118 148 L168 94 L224 146 L268 108 L310 156 L310 185 L10 185 Z" fill="#d9dfe8" stroke="#2c2825" stroke-width="2" stroke-linejoin="round"/>
+              <!-- Mountain Facet Lines & Hatching -->
+              <g stroke="#2c2825" stroke-width="1.4" stroke-linecap="round">
+                <path d="M68 102 L76 132 L62 152"/>
+                <path d="M168 94 L160 126 L174 148"/>
+                <path d="M268 108 L260 136 L272 156"/>
+                <!-- Hatch lines -->
+                <path d="M76 116 L88 124 M80 124 L94 133 M172 110 L186 120 M176 120 L192 130 M272 122 L285 130"/>
+              </g>
+
+              <!-- Midground Rolling Hills -->
+              <path d="M10 182 Q95 152 175 184 Q245 162 310 180 L310 230 L10 230 Z" fill="#b8cfb9" stroke="#2c2825" stroke-width="2"/>
+              <!-- Contoured Hill Field Doodle Lines -->
+              <path d="M26 196 Q85 178 138 196 M195 192 Q250 180 296 194" fill="none" stroke="#4f6b54" stroke-width="1.3" stroke-dasharray="6 4"/>
+
+              <!-- Foreground Meadow & Winding River -->
+              <path d="M10 218 Q110 204 205 224 Q260 214 310 222 L310 310 L10 310 Z" fill="#98b89b" stroke="#2c2825" stroke-width="2"/>
+              
+              <!-- Winding River Path -->
+              <path d="M158 184 C142 198, 185 212, 166 232 C142 256, 86 272, 74 310 L144 310 C152 276, 198 256, 192 230 C188 210, 158 198, 165 184 Z" fill="#cde0f5" stroke="#2c2825" stroke-width="2"/>
+              <!-- Water Ripple Doodle Lines -->
+              <g stroke="#4f6d8c" stroke-width="1.4" stroke-linecap="round">
+                <path d="M155 242 Q168 240 178 242"/>
+                <path d="M126 266 Q144 264 158 266"/>
+                <path d="M102 290 Q122 288 136 290"/>
+              </g>
+
+              <!-- Tiny Countryside Cottage on Hill -->
+              <g transform="translate(216, 194)">
+                <rect x="0" y="10" width="22" height="15" fill="#fffdf8" stroke="#2c2825" stroke-width="1.6"/>
+                <polygon points="-3,10 11,0 25,10" fill="#d48973" stroke="#2c2825" stroke-width="1.6"/>
+                <rect x="8" y="16" width="5" height="9" fill="#635b52"/>
+              </g>
+
+              <!-- Detailed Pine Trees on Left & Right Banks -->
+              <g fill="#5b8062" stroke="#2c2825" stroke-width="1.6" stroke-linejoin="round">
+                <!-- Left Cluster -->
+                <polygon points="38,214 24,244 52,244"/>
+                <polygon points="38,230 20,264 56,264"/>
+                <polygon points="38,248 18,284 58,284"/>
+                <line x1="38" y1="284" x2="38" y2="296" stroke="#2c2825" stroke-width="2.5"/>
+
+                <polygon points="68,228 57,252 79,252"/>
+                <polygon points="68,242 54,270 82,270"/>
+                <line x1="68" y1="270" x2="68" y2="280" stroke="#2c2825" stroke-width="2"/>
+
+                <!-- Right Cluster -->
+                <polygon points="268,216 254,246 282,246"/>
+                <polygon points="268,232 250,266 286,266"/>
+                <polygon points="268,250 248,288 288,288"/>
+                <line x1="268" y1="288" x2="268" y2="300" stroke="#2c2825" stroke-width="2.5"/>
+
+                <polygon points="234,234 223,258 245,258"/>
+                <polygon points="234,248 220,276 248,276"/>
+              </g>
+
+              <!-- Foreground Grass Tufts & Wildflower Dots -->
+              <g stroke="#2c2825" stroke-width="1.4" stroke-linecap="round" fill="none">
+                <path d="M185 288 L182 280 M187 288 L188 279 M189 288 L193 281"/>
+                <path d="M214 298 L211 290 M216 298 L217 289"/>
+                <circle cx="198" cy="284" r="2" fill="#e9c46a"/>
+                <circle cx="226" cy="292" r="2" fill="#e5989b"/>
+              </g>
+            </svg>
+          </div>
+          <div class="pt-4 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <h3 class="font-hand text-3xl font-bold text-[#2c2825]">Doodle Section</h3>
+                <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#eef2fa] text-[#4e6194] border border-[#c5d0ec]">Fine-Liner Landscape</span>
+              </div>
+              <p class="font-sketch text-lg text-[#5c5349] mt-1.5">
+                Detailed scenic valley doodle featuring sunset mountains, a winding river, pine forests, and hillside cottage.
+              </p>
+            </div>
+            <span class="font-sketch text-sm text-[#8c9ed4] font-bold mt-3 inline-block">Click to view full study →</span>
+          </div>
+        </article>
+
+        <!-- CARD 3: FLOWER GARDEN (Detailed Realistic Flower Facing Toward Viewer) -->
+        <article onclick="openLightbox('flower')" class="sketch-card cursor-pointer bg-[#fffdf8] rounded-3xl p-5 border-2 border-[#3c3631] shadow-[4px_5px_0px_#3c3631] relative flex flex-col">
+          <div class="washi-tape washi-tape-peach -top-3 left-1/2 -translate-x-1/2 -rotate-1"></div>
+          <div class="aspect-square w-full rounded-2xl bg-[#fbf8f1] border border-[#d6ccb9] overflow-hidden p-3 flex items-center justify-center">
+            <!-- Detailed Front-Facing Blooming Flower (Facing Directly Toward Viewer) -->
+            <svg id="art-flower-svg" viewBox="0 0 320 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="petal-rose" cx="50%" cy="50%" r="55%">
+                  <stop offset="0%" stop-color="#f5c6bc"/>
+                  <stop offset="65%" stop-color="#e89b8c"/>
+                  <stop offset="100%" stop-color="#cf7363"/>
+                </radialGradient>
+                <radialGradient id="petal-inner" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fbe3dc"/>
+                  <stop offset="70%" stop-color="#eda89a"/>
+                  <stop offset="100%" stop-color="#d67f6e"/>
+                </radialGradient>
+                <radialGradient id="flower-core" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#6b4423"/>
+                  <stop offset="65%" stop-color="#a66c2e"/>
+                  <stop offset="100%" stop-color="#e3b24c"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Stem & Detailed Veined Leaves Behind the Front-Facing Blossom -->
+              <g stroke="#2c2825" stroke-width="2" stroke-linecap="round">
+                <path d="M160 215 Q157 265 162 308" fill="none" stroke="#4f7356" stroke-width="6"/>
+                <path d="M160 215 Q157 265 162 308" fill="none" stroke="#2c2825" stroke-width="2"/>
+                
+                <!-- Bottom Left Leaf -->
+                <path d="M158 268 C118 250, 76 264, 64 292 C98 298, 134 290, 158 268 Z" fill="#82a688"/>
+                <path d="M158 268 Q112 276 64 292 M124 274 L112 266 M102 279 L90 272 M118 276 L108 286" fill="none" stroke="#2c2825" stroke-width="1.3"/>
+
+                <!-- Bottom Right Leaf -->
+                <path d="M161 256 C202 238, 244 252, 256 280 C222 286, 186 278, 161 256 Z" fill="#76997c"/>
+                <path d="M161 256 Q208 264 256 280 M196 262 L208 254 M218 267 L230 260 M202 264 L212 274" fill="none" stroke="#2c2825" stroke-width="1.3"/>
+
+                <!-- Upper Calyx Sepals Peeking Between Petals -->
+                <polygon points="160,64 152,88 168,88" fill="#6b8f71"/>
+                <polygon points="236,112 212,114 220,128" fill="#6b8f71"/>
+                <polygon points="84,112 108,114 100,128" fill="#6b8f71"/>
+                <polygon points="224,218 206,198 218,190" fill="#6b8f71"/>
+                <polygon points="96,218 114,198 102,190" fill="#6b8f71"/>
+              </g>
+
+              <!-- OUTER RING: 8 Large Rounded Botanical Petals Facing Forward -->
+              <g id="outer-petals" stroke="#2c2825" stroke-width="1.9" fill="url(#petal-rose)">
+                <!-- Generated radially around center (160, 154) -->
+                <g transform="translate(160, 154)">
+                  <path d="M0 0 C-28 -36, -34 -88, 0 -96 C34 -88, 28 -36, 0 0 Z" transform="rotate(0)"/>
+                  <path d="M0 0 C-28 -36, -34 -88, 0 -96 C34 -88, 28 -36, 0 0 Z" transform="rotate(45)"/>
+                  <path d="M0 0 C-28 -36, -34 -88, 0 -96 C34 -88, 28 -36, 0 0 Z" transform="rotate(90)"/>
+                  <path d="M0 0 C-28 -36, -34 -88, 0 -96 C34 -88, 28 -36, 0 0 Z" transform="rotate(135)"/>
+                  <path d="M0 0 C-28 -36, -34 -88, 0 -96 C34 -88, 28 -36, 0 0 Z" transform="rotate(180)"/>
+                  <path d="M0 0 C-28 -36, -34 -88, 0 -96 C34 -88, 28 -36, 0 0 Z" transform="rotate(225)"/>
+                  <path d="M0 0 C-28 -36, -34 -88, 0 -96 C34 -88, 28 -36, 0 0 Z" transform="rotate(270)"/>
+                  <path d="M0 0 C-28 -36, -34 -88, 0 -96 C34 -88, 28 -36, 0 0 Z" transform="rotate(315)"/>
+                </g>
+              </g>
+
+              <!-- Delicate Graphite Vein Lines on Outer Petals -->
+              <g transform="translate(160, 154)" stroke="#5c352e" stroke-width="1.1" stroke-linecap="round" opacity="0.65">
+                <g transform="rotate(0)"><path d="M0 -24 L0 -78 M-7 -34 L-12 -68 M7 -34 L12 -68"/></g>
+                <g transform="rotate(45)"><path d="M0 -24 L0 -78 M-7 -34 L-12 -68 M7 -34 L12 -68"/></g>
+                <g transform="rotate(90)"><path d="M0 -24 L0 -78 M-7 -34 L-12 -68 M7 -34 L12 -68"/></g>
+                <g transform="rotate(135)"><path d="M0 -24 L0 -78 M-7 -34 L-12 -68 M7 -34 L12 -68"/></g>
+                <g transform="rotate(180)"><path d="M0 -24 L0 -78 M-7 -34 L-12 -68 M7 -34 L12 -68"/></g>
+                <g transform="rotate(225)"><path d="M0 -24 L0 -78 M-7 -34 L-12 -68 M7 -34 L12 -68"/></g>
+                <g transform="rotate(270)"><path d="M0 -24 L0 -78 M-7 -34 L-12 -68 M7 -34 L12 -68"/></g>
+                <g transform="rotate(315)"><path d="M0 -24 L0 -78 M-7 -34 L-12 -68 M7 -34 L12 -68"/></g>
+              </g>
+
+              <!-- MIDDLE RING: 8 Offset Layered Inner Petals -->
+              <g transform="translate(160, 154)" stroke="#2c2825" stroke-width="1.8" fill="url(#petal-inner)">
+                <path d="M0 0 C-22 -26, -26 -64, 0 -70 C26 -64, 22 -26, 0 0 Z" transform="rotate(22.5)"/>
+                <path d="M0 0 C-22 -26, -26 -64, 0 -70 C26 -64, 22 -26, 0 0 Z" transform="rotate(67.5)"/>
+                <path d="M0 0 C-22 -26, -26 -64, 0 -70 C26 -64, 22 -26, 0 0 Z" transform="rotate(112.5)"/>
+                <path d="M0 0 C-22 -26, -26 -64, 0 -70 C26 -64, 22 -26, 0 0 Z" transform="rotate(157.5)"/>
+                <path d="M0 0 C-22 -26, -26 -64, 0 -70 C26 -64, 22 -26, 0 0 Z" transform="rotate(202.5)"/>
+                <path d="M0 0 C-22 -26, -26 -64, 0 -70 C26 -64, 22 -26, 0 0 Z" transform="rotate(247.5)"/>
+                <path d="M0 0 C-22 -26, -26 -64, 0 -70 C26 -64, 22 -26, 0 0 Z" transform="rotate(292.5)"/>
+                <path d="M0 0 C-22 -26, -26 -64, 0 -70 C26 -64, 22 -26, 0 0 Z" transform="rotate(337.5)"/>
+              </g>
+
+              <!-- INNER CUPPED PETAL RING -->
+              <g transform="translate(160, 154)" stroke="#2c2825" stroke-width="1.6" fill="#f9d2c9">
+                <path d="M0 0 C-14 -16, -16 -40, 0 -44 C16 -40, 14 -16, 0 0 Z" transform="rotate(0)"/>
+                <path d="M0 0 C-14 -16, -16 -40, 0 -44 C16 -40, 14 -16, 0 0 Z" transform="rotate(60)"/>
+                <path d="M0 0 C-14 -16, -16 -40, 0 -44 C16 -40, 14 -16, 0 0 Z" transform="rotate(120)"/>
+                <path d="M0 0 C-14 -16, -16 -40, 0 -44 C16 -40, 14 -16, 0 0 Z" transform="rotate(180)"/>
+                <path d="M0 0 C-14 -16, -16 -40, 0 -44 C16 -40, 14 -16, 0 0 Z" transform="rotate(240)"/>
+                <path d="M0 0 C-14 -16, -16 -40, 0 -44 C16 -40, 14 -16, 0 0 Z" transform="rotate(300)"/>
+              </g>
+
+              <!-- Front-Facing Realistic Flower Center (Disc Florets & Stamens) -->
+              <g transform="translate(160, 154)">
+                <circle cx="0" cy="0" r="21" fill="url(#flower-core)" stroke="#2c2825" stroke-width="2"/>
+                <!-- Stippled Seed Texture -->
+                <g fill="#f7d574">
+                  <circle cx="-6" cy="-6" r="1.4"/><circle cx="0" cy="-8" r="1.4"/><circle cx="6" cy="-6" r="1.4"/>
+                  <circle cx="-9" cy="0" r="1.4"/><circle cx="0" cy="0" r="1.6"/><circle cx="9" cy="0" r="1.4"/>
+                  <circle cx="-6" cy="6" r="1.4"/><circle cx="0" cy="8" r="1.4"/><circle cx="6" cy="6" r="1.4"/>
+                  <circle cx="-4" cy="-2" r="1.1"/><circle cx="4" cy="-2" r="1.1"/>
+                  <circle cx="-4" cy="3" r="1.1"/><circle cx="4" cy="3" r="1.1"/>
+                </g>
+                <!-- Radiating Golden Stamens -->
+                <g stroke="#2c2825" stroke-width="1.2">
+                  <line x1="0" y1="-19" x2="0" y2="-27"/><circle cx="0" cy="-28" r="2" fill="#f2c14e"/>
+                  <line x1="13" y1="-13" x2="19" y2="-19"/><circle cx="20" cy="-20" r="2" fill="#f2c14e"/>
+                  <line x1="19" y1="0" x2="27" y2="0"/><circle cx="28" cy="0" r="2" fill="#f2c14e"/>
+                  <line x1="13" y1="13" x2="19" y2="19"/><circle cx="20" cy="20" r="2" fill="#f2c14e"/>
+                  <line x1="0" y1="19" x2="0" y2="27"/><circle cx="0" cy="28" r="2" fill="#f2c14e"/>
+                  <line x1="-13" y1="13" x2="-19" y2="19"/><circle cx="-20" cy="20" r="2" fill="#f2c14e"/>
+                  <line x1="-19" y1="0" x2="-27" y2="0"/><circle cx="-28" cy="0" r="2" fill="#f2c14e"/>
+                  <line x1="-13" y1="-13" x2="-19" y2="-19"/><circle cx="-20" cy="-20" r="2" fill="#f2c14e"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="pt-4 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <h3 class="font-hand text-3xl font-bold text-[#2c2825]">Flower Garden</h3>
+                <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#faece8] text-[#9e5344] border border-[#e6bfb7]">Botanical Study</span>
+              </div>
+              <p class="font-sketch text-lg text-[#5c5349] mt-1.5">
+                Front-facing wild rose study layered with veined petals, delicate stamens, and shaded garden leaves.
+              </p>
+            </div>
+            <span class="font-sketch text-sm text-[#d48973] font-bold mt-3 inline-block">Click to view full study →</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. FIND AN ART IDEA SECTION
+         - Doodles on the left and right sides
+         - Searching up art ideas + category filters + randomizer
+         ========================================================= -->
+    <section id="ideas" class="scroll-mt-24 relative">
+      <div class="dot-grid-paper rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
+        
+        <!-- Decorative Doodles on the LEFT Side -->
+        <div class="hidden md:flex flex-col justify-around items-center absolute left-3 top-8 bottom-8 w-14 pointer-events-none opacity-75" aria-hidden="true">
+          <!-- Pencil & Sparkle Doodle -->
+          <svg class="w-11 h-11 text-[#7fa087]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M24 6 L27 18 L39 21 L27 24 L24 36 L21 24 L9 21 L21 18 Z"/>
+            <circle cx="37" cy="36" r="3"/>
+          </svg>
+          <!-- Swirl Cloud Doodle -->
+          <svg class="w-12 h-12 text-[#8c9ed4]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 30 C8 30, 8 22, 14 21 C15 14, 26 13, 29 19 C36 18, 40 24, 37 30 Z"/>
+            <path d="M14 36 Q24 39 34 36"/>
+          </svg>
+          <!-- Leaf & Vine Doodle -->
+          <svg class="w-11 h-11 text-[#d48973]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 38 C16 20, 28 14, 38 10 C36 24, 28 34, 12 38 Z"/>
+            <path d="M12 38 L38 10"/>
+          </svg>
+        </div>
+
+        <!-- Decorative Doodles on the RIGHT Side -->
+        <div class="hidden md:flex flex-col justify-around items-center absolute right-3 top-8 bottom-8 w-14 pointer-events-none opacity-75" aria-hidden="true">
+          <!-- Crescent Moon & Stars Doodle -->
+          <svg class="w-11 h-11 text-[#d9b25f]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M28 10 A14 14 0 1 0 38 30 A11 11 0 1 1 28 10 Z"/>
+            <circle cx="35" cy="14" r="1.5" fill="currentColor"/>
+          </svg>
+          <!-- Tiny Flower Doodle -->
+          <svg class="w-12 h-12 text-[#d48973]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="24" cy="24" r="4"/>
+            <circle cx="24" cy="14" r="4"/>
+            <circle cx="34" cy="24" r="4"/>
+            <circle cx="24" cy="34" r="4"/>
+            <circle cx="14" cy="24" r="4"/>
+          </svg>
+          <!-- Spiral Swirl Doodle -->
+          <svg class="w-11 h-11 text-[#7fa087]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M24 24 C24 21, 28 21, 28 24 C28 29, 20 29, 20 24 C20 16, 33 16, 33 24 C33 34, 15 34, 15 24"/>
+          </svg>
+        </div>
+
+        <!-- Center Content -->
+        <div class="max-w-3xl mx-auto md:px-10">
+          <div class="text-center mb-8">
+            <h2 class="font-hand text-4xl sm:text-5xl font-bold text-[#2c2825] mt-1">Find an Art Idea</h2>
+            <p class="font-sketch text-xl text-[#5c5349] mt-2">
+              Not sure what to sketch next? Search by keyword or pick a category for your next sketchbook page!
+            </p>
+          </div>
+
+          <!-- Search Bar + Surprise Button -->
+          <div class="flex flex-col sm:flex-row gap-3 mb-5">
+            <div class="relative flex-1">
+              <svg class="w-5 h-5 text-[#635b52] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/>
+              </svg>
+              <input 
+                id="idea-search-input" 
+                type="text" 
+                placeholder="Search art ideas (e.g., panda, sunset, flower, valley, ocean)..." 
+                class="w-full pl-11 pr-4 py-3 rounded-2xl bg-[#fffdf8] border-2 border-[#3c3631] font-sketch text-lg text-[#2c2825] placeholder-[#8c8275] focus:outline-none focus:ring-2 focus:ring-[#7fa087]"
+              />
+            </div>
+            <button 
+              id="random-idea-btn" 
+              type="button" 
+              class="px-5 py-3 rounded-2xl bg-[#7fa087] text-white font-sketch text-lg font-bold border-2 border-[#3c3631] shadow-[3px_3px_0px_#3c3631] hover:bg-[#6e8f76] active:translate-y-0.5 transition shrink-0"
+            >
+              ✎ Surprise Idea
+            </button>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div id="idea-categories" class="flex flex-wrap justify-center gap-2 mb-7">
+            <button data-cat="All" class="idea-cat-btn active px-4 py-1.5 rounded-full font-sketch text-lg border-2 border-[#3c3631] bg-[#2c2825] text-[#fffdf8] transition">All</button>
+            <button data-cat="Animals" class="idea-cat-btn px-4 py-1.5 rounded-full font-sketch text-lg border border-[#b9ae9c] bg-[#fffdf8] text-[#2c2825] hover:border-[#3c3631] transition">Animals</button>
+            <button data-cat="Flowers" class="idea-cat-btn px-4 py-1.5 rounded-full font-sketch text-lg border border-[#b9ae9c] bg-[#fffdf8] text-[#2c2825] hover:border-[#3c3631] transition">Flowers &amp; Garden</button>
+            <button data-cat="Landscapes" class="idea-cat-btn px-4 py-1.5 rounded-full font-sketch text-lg border border-[#b9ae9c] bg-[#fffdf8] text-[#2c2825] hover:border-[#3c3631] transition">Landscapes</button>
+            <button data-cat="Doodles" class="idea-cat-btn px-4 py-1.5 rounded-full font-sketch text-lg border border-[#b9ae9c] bg-[#fffdf8] text-[#2c2825] hover:border-[#3c3631] transition">Doodles</button>
+          </div>
+
+          <!-- Filtered Art Ideas Grid -->
+          <div id="ideas-results" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. MINI GAME SECTION (SKETCHBOOK CARD MATCHING GAME)
+         - High score variable implemented & displayed
+         - 12 cards (6 pairs) in 4 columns x 3 rows
+         - Flip only 2 cards at a time; mismatch flips back
+         - Pictures: different animal drawings, pandas, flowers, and landscapes (6 distinct artworks)
+         ========================================================= -->
+    <section id="mini-game" class="scroll-mt-24">
+      <div class="sketchbook-page rounded-3xl p-6 sm:p-10 md:p-12 relative">
+        <div class="washi-tape -top-3 left-10 -rotate-3"></div>
+        <div class="washi-tape washi-tape-blue -top-3 right-10 rotate-3"></div>
+
+        <div class="pl-6 sm:pl-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <h2 class="font-hand text-4xl sm:text-5xl font-bold text-[#2c2825] mt-1">Sketchbook Card Match</h2>
+              <p class="font-sketch text-xl text-[#5c5349] mt-1">
+                Flip 2 cards at a time to match all 6 pairs of pandas, animals, flowers, and landscapes!
+              </p>
+            </div>
+
+            <!-- Scoreboard with High Score Variable -->
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="bg-[#fffdf8] border-2 border-[#3c3631] rounded-2xl px-4 py-2 shadow-[2px_3px_0px_#3c3631] text-center">
+                <div class="text-xs font-bold uppercase tracking-wider text-[#635b52]">High Score</div>
+                <div id="high-score-display" class="font-hand text-2xl font-bold text-[#4c6b53]">0 pts</div>
+              </div>
+              <div class="bg-[#fffdf8] border-2 border-[#3c3631] rounded-2xl px-4 py-2 shadow-[2px_3px_0px_#3c3631] text-center">
+                <div class="text-xs font-bold uppercase tracking-wider text-[#635b52]">Score</div>
+                <div id="current-score-display" class="font-hand text-2xl font-bold text-[#2c2825]">0 pts</div>
+              </div>
+              <div class="bg-[#fffdf8] border-2 border-[#3c3631] rounded-2xl px-4 py-2 shadow-[2px_3px_0px_#3c3631] text-center">
+                <div class="text-xs font-bold uppercase tracking-wider text-[#635b52]">Moves</div>
+                <div id="moves-display" class="font-hand text-2xl font-bold text-[#2c2825]">0</div>
+              </div>
+              <button 
+                id="reset-game-btn" 
+                type="button" 
+                class="px-4 py-3 rounded-2xl bg-[#f4ebdc] hover:bg-[#e7dac4] border-2 border-[#3c3631] shadow-[2px_3px_0px_#3c3631] font-sketch text-lg font-bold text-[#2c2825] active:translate-y-0.5 transition"
+              >
+                ↻ Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Victory Message Banner (Hidden until all 6 pairs are matched) -->
+          <div id="game-win-banner" class="hidden mb-6 p-4 rounded-2xl bg-[#e6f2e8] border-2 border-[#3c3631] text-center">
+            <p id="game-win-text" class="font-hand text-3xl font-bold text-[#2c2825]">
+              Wonderful job! You matched every sketchbook card!
+            </p>
+          </div>
+
+          <!-- 12 Cards Grid: 3 Rows x 4 Columns (grid-cols-4) -->
+          <div id="memory-grid" class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-3xl mx-auto">
+            <!-- 12 Cards injected via JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-10 text-center font-sketch text-lg text-[#635b52]">
+    <div class="border-t border-[#dcd2c0] pt-6">
+      <p>Personal Sketchbook &amp; Art Portfolio • Drawn with pencil, ink, and curiosity.</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       ARTWORK LIGHTBOX MODAL (For My Art Gallery)
+       ========================================================= -->
+  <div id="art-lightbox" class="fixed inset-0 z-50 hidden bg-[#2c2825]/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox(event)">
+    <div class="bg-[#fffdf8] border-2 border-[#3c3631] rounded-3xl max-w-xl w-full p-6 shadow-2xl relative" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeLightbox()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#f4ebdc] border-2 border-[#3c3631] font-bold text-lg hover:bg-[#e5989b] hover:text-white transition" aria-label="Close modal">✕</button>
+      <div id="lightbox-svg-container" class="w-full aspect-square max-h-[380px] mx-auto bg-[#fbf8f1] rounded-2xl border border-[#d6ccb9] p-4 flex items-center justify-center"></div>
+      <div class="mt-4">
+        <h3 id="lightbox-title" class="font-hand text-3xl font-bold text-[#2c2825]"></h3>
+        <p id="lightbox-desc" class="font-sketch text-lg text-[#5c5349] mt-1"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT LOGIC:
+       1. Mobile Navbar Toggle
+       2. Hero Looping Hand + Pencil Flower Drawing Animation
+       3. Find an Art Idea Search & Filter
+       4. Mini Game (12 Cards: 3 Rows x 4 Columns, High Score)
+       ========================================================= -->
+  <script>
+    /* ---------------------------------------------------------
+       1. MOBILE NAVIGATION TOGGLE
+       --------------------------------------------------------- */
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const navLinks = document.getElementById('nav-links');
+    mobileMenuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('hidden');
+      navLinks.classList.toggle('flex');
+    });
+
+    /* ---------------------------------------------------------
+       2. HERO LOOPING ANIMATION: HAND HOLDING PENCIL DRAWING A DETAILED FLOWER
+          - Traces actual petal, stem, leaf, stamen, and shading paths
+          - Pencil tip stays locked to the exact drawing coordinate (no circles!)
+       --------------------------------------------------------- */
+    (function initFlowerDrawingAnimation() {
+      const canvas = document.getElementById('flower-drawing-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      // Build ordered vector strokes for a detailed botanical flower (blooming rose/lily)
+      function buildFlowerStrokes(cx, cy, scale) {
+        const strokes = [];
+
+        // Helper to sample cubic bezier into discrete points
+        function sampleCubic(p0, p1, p2, p3, steps = 28) {
+          const pts = [];
+          for (let i = 0; i <= steps; i++) {
+            const t = i / steps;
+            const u = 1 - t;
+            const x = u*u*u*p0.x + 3*u*u*t*p1.x + 3*u*t*t*p2.x + t*t*t*p3.x;
+            const y = u*u*u*p0.y + 3*u*u*t*p1.y + 3*u*t*t*p2.y + t*t*t*p3.y;
+            pts.push({ x: cx + x * scale, y: cy + y * scale });
+          }
+          return pts;
+        }
+
+        // Helper to sample quadratic bezier
+        function sampleQuad(p0, p1, p2, steps = 20) {
+          const pts = [];
+          for (let i = 0; i <= steps; i++) {
+            const t = i / steps;
+            const u = 1 - t;
+            const x = u*u*p0.x + 2*u*t*p1.x + t*t*p2.x;
+            const y = u*u*p0.y + 2*u*t*p1.y + t*t*p2.y;
+            pts.push({ x: cx + x * scale, y: cy + y * scale });
+          }
+          return pts;
+        }
+
+        // 1. Center Flower Core & Spiral Rose Bud
+        const spiralPts = [];
+        for (let i = 0; i <= 54; i++) {
+          const a = i * 0.24;
+          const r = 2 + i * 0.34;
+          spiralPts.push({
+            x: cx + Math.cos(a) * r * scale,
+            y: cy - 28 * scale + Math.sin(a) * (r * 0.85) * scale
+          });
+        }
+        strokes.push({ pts: spiralPts, color: '#3b3530', width: 2.1 });
+
+        // 2. Inner Cupped Rose Petals (5 petals)
+        const innerCount = 5;
+        for (let i = 0; i < innerCount; i++) {
+          const ang = (i * (Math.PI * 2)) / innerCount - Math.PI / 2;
+          const cos = Math.cos(ang);
+          const sin = Math.sin(ang);
+          const rot = (x, y) => ({ x: x * cos - y * sin, y: (x * sin + y * cos) - 28 });
+
+          const leftSide = sampleCubic(
+            rot(0, -14),
+            rot(-34, -22),
+            rot(-38, -54),
+            rot(0, -60),
+            22
+          );
+          const rightSide = sampleCubic(
+            rot(0, -60),
+            rot(38, -54),
+            rot(34, -22),
+            rot(0, -14),
+            22
+          );
+          strokes.push({ pts: [...leftSide, ...rightSide], color: '#3b3530', width: 1.9 });
+        }
+
+        // 3. Outer Blooming Petals (7 wide layered petals)
+        const outerCount = 7;
+        for (let i = 0; i < outerCount; i++) {
+          const ang = (i * (Math.PI * 2)) / outerCount - Math.PI / 2 + 0.22;
+          const cos = Math.cos(ang);
+          const sin = Math.sin(ang);
+          const rot = (x, y) => ({ x: x * cos - y * sin, y: (x * sin + y * cos) - 28 });
+
+          const pLeft = sampleCubic(
+            rot(-12, -32),
+            rot(-58, -48),
+            rot(-52, -96),
+            rot(0, -104),
+            24
+          );
+          const pRight = sampleCubic(
+            rot(0, -104),
+            rot(52, -96),
+            rot(58, -48),
+            rot(12, -32),
+            24
+          );
+          strokes.push({ pts: [...pLeft, ...pRight], color: '#2c2825', width: 2.1 });
+
+          // Delicate Petal Vein / Shading Line
+          const vein = sampleQuad(
+            rot(0, -42),
+            rot(4, -68),
+            rot(0, -88),
+            12
+          );
+          strokes.push({ pts: vein, color: '#7a7065', width: 1.2 });
+        }
+
+        // 4. Graceful Curved Stem
+        strokes.push({
+          pts: sampleCubic({ x: -3, y: 52 }, { x: -8, y: 95 }, { x: 6, y: 135 }, { x: 2, y: 178 }, 32),
+          color: '#3f5e46',
+          width: 2.6
+        });
+        strokes.push({
+          pts: sampleCubic({ x: 3, y: 52 }, { x: -2, y: 95 }, { x: 12, y: 135 }, { x: 8, y: 178 }, 32),
+          color: '#3f5e46',
+          width: 2.2
+        });
+
+        // 5. Left Botanical Leaf + Central Vein
+        strokes.push({
+          pts: sampleCubic({ x: 0, y: 112 }, { x: -38, y: 94 }, { x: -74, y: 106 }, { x: -86, y: 128 }, 24),
+          color: '#3f5e46',
+          width: 2.0
+        });
+        strokes.push({
+          pts: sampleCubic({ x: -86, y: 128 }, { x: -56, y: 138 }, { x: -24, y: 130 }, { x: 0, y: 112 }, 24),
+          color: '#3f5e46',
+          width: 2.0
+        });
+        strokes.push({
+          pts: sampleQuad({ x: -2, y: 113 }, { x: -42, y: 116 }, { x: -82, y: 127 }, 16),
+          color: '#6b8c72',
+          width: 1.3
+        });
+
+        // 6. Right Botanical Leaf + Central Vein
+        strokes.push({
+          pts: sampleCubic({ x: 6, y: 134 }, { x: 44, y: 116 }, { x: 80, y: 128 }, { x: 92, y: 150 }, 24),
+          color: '#3f5e46',
+          width: 2.0
+        });
+        strokes.push({
+          pts: sampleCubic({ x: 92, y: 150 }, { x: 62, y: 160 }, { x: 30, y: 152 }, { x: 6, y: 134 }, 24),
+          color: '#3f5e46',
+          width: 2.0
+        });
+        strokes.push({
+          pts: sampleQuad({ x: 8, y: 135 }, { x: 48, y: 138 }, { x: 88, y: 149 }, 16),
+          color: '#6b8c72',
+          width: 1.3
+        });
+
+        return strokes;
+      }
+
+      // Draw a realistic artist hand holding a wooden graphite pencil at (tipX, tipY)
+      function drawHandAndPencil(ctx, tipX, tipY, isDrawing) {
+        ctx.save();
+        // Subtle micro-motion when actively sketching
+        const wobble = isDrawing ? Math.sin(performance.now() * 0.03) * 0.8 : 0;
+        ctx.translate(tipX, tipY);
+        ctx.rotate((-36 + wobble) * (Math.PI / 180));
+
+        // 1. Soft Cast Shadow on Paper
+        ctx.save();
+        ctx.fillStyle = 'rgba(44, 40, 37, 0.08)';
+        ctx.beginPath();
+        ctx.ellipse(68, 22, 62, 16, 0.15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // 2. Graphite Tip (starts exactly at 0,0!)
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(13, -4.5);
+        ctx.lineTo(13, 4.5);
+        ctx.closePath();
+        ctx.fillStyle = '#2c2825';
+        ctx.fill();
+
+        // 3. Sharpened Cedar Wood Cone
+        ctx.beginPath();
+        ctx.moveTo(13, -4.5);
+        ctx.lineTo(34, -10.5);
+        ctx.lineTo(34, 10.5);
+        ctx.lineTo(13, 4.5);
+        ctx.closePath();
+        ctx.fillStyle = '#f2d3b1';
+        ctx.fill();
+        ctx.strokeStyle = '#2c2825';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        // 4. Yellow Hexagonal Pencil Body
+        ctx.fillStyle = '#f2c14e';
+        ctx.strokeStyle = '#2c2825';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.roundRect(34, -10.5, 138, 21, 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Pencil Ridge Lines
+        ctx.beginPath();
+        ctx.moveTo(34, -3.5); ctx.lineTo(172, -3.5);
+        ctx.moveTo(34, 3.5); ctx.lineTo(172, 3.5);
+        ctx.strokeStyle = 'rgba(44, 40, 37, 0.45)';
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+
+        // Metal Ferrule & Pink Eraser at back end
+        ctx.fillStyle = '#cfd8e3';
+        ctx.strokeStyle = '#2c2825';
+        ctx.lineWidth = 1.6;
+        ctx.fillRect(172, -10.5, 12, 21);
+        ctx.strokeRect(172, -10.5, 12, 21);
+
+        ctx.fillStyle = '#e5989b';
+        ctx.beginPath();
+        ctx.roundRect(184, -10.5, 16, 21, [0, 5, 5, 0]);
+        ctx.fill();
+        ctx.stroke();
+
+        // 5. Artist Hand Holding the Pencil
+        // Back of Hand / Palm
+        ctx.fillStyle = '#f7d7c4';
+        ctx.strokeStyle = '#2c2825';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(64, -10);
+        ctx.bezierCurveTo(85, -38, 145, -36, 178, -14);
+        ctx.lineTo(188, 34);
+        ctx.bezierCurveTo(145, 56, 86, 48, 62, 24);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Curled Ring & Pinky Fingers under pencil
+        ctx.fillStyle = '#eec5ae';
+        ctx.beginPath();
+        ctx.ellipse(76, 24, 22, 10, 0.25, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.ellipse(92, 34, 20, 9, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Index Finger resting on top of pencil shaft
+        ctx.fillStyle = '#f7d7c4';
+        ctx.beginPath();
+        ctx.moveTo(46, -8);
+        ctx.bezierCurveTo(54, -22, 96, -24, 118, -12);
+        ctx.bezierCurveTo(100, -4, 62, -2, 46, -8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Thumb gripping side of pencil
+        ctx.beginPath();
+        ctx.moveTo(52, 6);
+        ctx.bezierCurveTo(66, 22, 104, 22, 122, 8);
+        ctx.bezierCurveTo(102, 2, 70, 0, 52, 6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Sleeve Cuff accent (Sage Green sweater)
+        ctx.fillStyle = '#7fa087';
+        ctx.beginPath();
+        ctx.roundRect(166, -24, 48, 68, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      let strokes = [];
+      let totalSegments = 0;
+      let progress = 0;
+      let holdTimer = 0;
+      let fadeAlpha = 1;
+      let phase = 'drawing'; // 'drawing' -> 'hold' -> 'fading'
+
+      function resizeCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const scale = Math.min(rect.width / 460, rect.height / 420);
+        strokes = buildFlowerStrokes(rect.width * 0.46, rect.height * 0.48, scale);
+        totalSegments = strokes.reduce((acc, s) => acc + (s.pts.length - 1), 0);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function animate() {
+        const rect = canvas.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+
+        // Subtle sketchbook paper grid lines inside canvas
+        ctx.save();
+        ctx.strokeStyle = 'rgba(165, 152, 132, 0.14)';
+        ctx.lineWidth = 1;
+        for (let y = 32; y < rect.height; y += 32) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(rect.width, y);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.save();
+        ctx.globalAlpha = fadeAlpha;
+
+        // Draw completed and active flower strokes up to `progress`
+        let remaining = Math.floor(progress);
+        let tipPos = strokes[0]?.pts[0] || { x: rect.width * 0.46, y: rect.height * 0.48 };
+
+        for (let s = 0; s < strokes.length; s++) {
+          const stroke = strokes[s];
+          const segCount = stroke.pts.length - 1;
+          if (remaining <= 0) break;
+
+          const drawSegs = Math.min(segCount, remaining);
+          ctx.beginPath();
+          ctx.strokeStyle = stroke.color;
+          ctx.lineWidth = stroke.width;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          ctx.moveTo(stroke.pts[0].x, stroke.pts[0].y);
+          for (let i = 1; i <= drawSegs; i++) {
+            ctx.lineTo(stroke.pts[i].x, stroke.pts[i].y);
+          }
+
+          // Smooth fractional interpolation on the active tip segment
+          if (drawSegs < segCount && phase === 'drawing') {
+            const frac = progress - Math.floor(progress);
+            const pA = stroke.pts[drawSegs];
+            const pB = stroke.pts[drawSegs + 1];
+            const ix = pA.x + (pB.x - pA.x) * frac;
+            const iy = pA.y + (pB.y - pA.y) * frac;
+            ctx.lineTo(ix, iy);
+            tipPos = { x: ix, y: iy };
+          } else {
+            tipPos = stroke.pts[drawSegs];
+          }
+
+          ctx.stroke();
+          remaining -= drawSegs;
+        }
+
+        // Soft watercolor blush tint gently appears once flower outline finishes
+        if (phase !== 'drawing') {
+          const blushAlpha = phase === 'hold' ? Math.min(0.22, holdTimer * 0.004) : 0.22;
+          ctx.save();
+          ctx.fillStyle = `rgba(232, 155, 140, ${blushAlpha})`;
+          ctx.beginPath();
+          ctx.arc(rect.width * 0.46, rect.height * 0.48 - 28 * Math.min(rect.width / 460, rect.height / 420), 68 * Math.min(rect.width / 460, rect.height / 420), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Render the Hand + Pencil at the exact active stroke tip
+        if (phase === 'drawing') {
+          drawHandAndPencil(ctx, tipPos.x, tipPos.y, true);
+        } else if (phase === 'hold') {
+          // Lift pencil slightly away while admiring the completed flower
+          const lift = Math.min(35, holdTimer * 0.8);
+          drawHandAndPencil(ctx, tipPos.x + lift, tipPos.y - lift * 0.6, false);
+        }
+
+        ctx.restore();
+
+        // State machine for continuous loop
+        if (phase === 'drawing') {
+          progress += 2.35; // Smooth drawing speed
+          if (progress >= totalSegments) {
+            progress = totalSegments;
+            phase = 'hold';
+            holdTimer = 0;
+          }
+        } else if (phase === 'hold') {
+          holdTimer++;
+          if (holdTimer > 110) {
+            phase = 'fading';
+          }
+        } else if (phase === 'fading') {
+          fadeAlpha -= 0.025;
+          if (fadeAlpha <= 0) {
+            fadeAlpha = 1;
+            progress = 0;
+            phase = 'drawing';
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('load', () => {
+        resizeCanvas();
+        animate();
+      });
+    })();
+
+    /* ---------------------------------------------------------
+       3. ARTWORK LIGHTBOX MODAL (My Art Gallery)
+       --------------------------------------------------------- */
+    const galleryDetails = {
+      panda: {
+        svgId: 'art-panda-svg',
+        title: 'Animal Drawings — Giant Panda Study',
+        desc: 'Drawn with layered graphite pencils and fine ink hatching to capture soft fur volume, expressive eyes, and fresh bamboo shoots.'
+      },
+      landscape: {
+        svgId: 'art-landscape-svg',
+        title: 'Doodle Section — Sunset Mountain Valley',
+        desc: 'A freehand fine-liner pen landscape combining crisp geometric mountain ridges, a winding valley river, pine trees, and sunbeams.'
+      },
+      flower: {
+        svgId: 'art-flower-svg',
+        title: 'Flower Garden — Front-Facing Wild Rose',
+        desc: 'A symmetrical front-facing botanical flower study focusing on layered petal depth, delicate vein shading, and golden stamens.'
+      }
+    };
+
+    function openLightbox(key) {
+      const item = galleryDetails[key];
+      if (!item) return;
+      const sourceSvg = document.getElementById(item.svgId);
+      const container = document.getElementById('lightbox-svg-container');
+      container.innerHTML = sourceSvg.outerHTML;
+      document.getElementById('lightbox-title').textContent = item.title;
+      document.getElementById('lightbox-desc').textContent = item.desc;
+      document.getElementById('art-lightbox').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('art-lightbox').classList.add('hidden');
+    }
+
+    /* ---------------------------------------------------------
+       4. FIND AN ART IDEA SECTION (Search + Category Filter)
+       --------------------------------------------------------- */
+    const artIdeasData = [
+      { title: 'Sleeping Giant Panda in Bamboo', category: 'Animals', medium: 'Graphite Pencil', desc: 'Sketch a curled-up panda resting on a mossy branch surrounded by layered bamboo leaves.' },
+      { title: 'Front-Facing Sunlit Hibiscus', category: 'Flowers', medium: 'Colored Pencil & Ink', desc: 'Draw a large blooming flower facing directly toward the viewer with detailed petal veins.' },
+      { title: 'Sunset Valley & Winding Stream', category: 'Landscapes', medium: 'Fine-Liner Pen', desc: 'Doodle distant jagged peaks, rolling hills, and a calm river reflecting the setting sun.' },
+      { title: 'Cozy Violin & Sheet Music Still Life', category: 'Doodles', medium: 'Ink & Watercolor', desc: 'Illustrate an open music stand with swirling notes, wildflowers, and a wooden violin.' },
+      { title: 'Red Panda Peeking Through Leaves', category: 'Animals', medium: 'Soft Charcoal & Pencil', desc: 'Focus on expressive eyes, striped tail fur, and dappled forest light.' },
+      { title: 'Secret Garden Archway', category: 'Flowers', medium: 'Ink & Wash', desc: 'A stone garden gate overgrown with climbing roses, ivy, and fluttering butterflies.' },
+      { title: 'Misty Coastal Cliffs at Dawn', category: 'Landscapes', medium: 'Graphite Shading', desc: 'Capture ocean waves crashing below grassy cliffs with seabirds gliding overhead.' },
+      { title: 'Botanical Mason Jar Doodles', category: 'Doodles', medium: '0.3mm Fine-Liner', desc: 'Fill a page with miniature glass jars holding tiny ferns, daisies, and glowing fireflies.' }
+    ];
+
+    let activeCategory = 'All';
+    const searchInput = document.getElementById('idea-search-input');
+    const resultsContainer = document.getElementById('ideas-results');
+    const catButtons = document.querySelectorAll('.idea-cat-btn');
+
+    function renderIdeas(customList = null) {
+      const query = searchInput.value.trim().toLowerCase();
+      const list = customList || artIdeasData.filter(item => {
+        const matchesCat = activeCategory === 'All' || item.category === activeCategory;
+        const matchesQuery =
+          item.title.toLowerCase().includes(query) ||
+          item.desc.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query) ||
+          item.medium.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (list.length === 0) {
+        resultsContainer.innerHTML = `
+          <div class="col-span-full text-center py-8 bg-[#fffdf8] rounded-2xl border border-dashed border-[#b9ae9c]">
+            <p class="font-hand text-2xl text-[#5c5349]">No matching art ideas found — try another keyword like "panda", "flower", or "sunset"!</p>
+          </div>
+        `;
+        return;
+      }
+
+      resultsContainer.innerHTML = list.map(item => `
+        <div class="bg-[#fffdf8] border-2 border-[#3c3631] rounded-2xl p-4 shadow-[2px_3px_0px_#3c3631] flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#eef4ef] text-[#4c6b53] border border-[#bfd3c3]">${item.category}</span>
+              <span class="font-sketch text-sm text-[#7a7065]">${item.medium}</span>
+            </div>
+            <h3 class="font-hand text-2xl font-bold text-[#2c2825]">${item.title}</h3>
+            <p class="font-sketch text-base text-[#5c5349] mt-1">${item.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    searchInput.addEventListener('input', () => renderIdeas());
+
+    catButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        catButtons.forEach(b => {
+          b.classList.remove('bg-[#2c2825]', 'text-[#fffdf8]', 'border-2', 'border-[#3c3631]');
+          b.classList.add('bg-[#fffdf8]', 'text-[#2c2825]', 'border', 'border-[#b9ae9c]');
+        });
+        btn.classList.remove('bg-[#fffdf8]', 'text-[#2c2825]', 'border', 'border-[#b9ae9c]');
+        btn.classList.add('bg-[#2c2825]', 'text-[#fffdf8]', 'border-2', 'border-[#3c3631]');
+        renderIdeas();
+      });
+    });
+
+    document.getElementById('random-idea-btn').addEventListener('click', () => {
+      const random = artIdeasData[Math.floor(Math.random() * artIdeasData.length)];
+      renderIdeas([random]);
+    });
+
+    renderIdeas();
+
+    /* ---------------------------------------------------------
+       5. MINI GAME: SKETCHBOOK CARD MATCHING GAME
+          - 12 Cards (6 Pairs) arranged in 3 rows x 4 columns
+          - Only 2 cards flipped at a time; mismatch flips back
+          - Pictures: Pandas, Animals, Flowers, Landscapes (6 distinct SVGs)
+          - Persistent `highScore` variable
+       --------------------------------------------------------- */
+    const cardArtworks = [
+      {
+        id: 'giant-panda',
+        label: 'Giant Panda',
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+          <circle cx="28" cy="28" r="11" fill="#2c2825"/><circle cx="72" cy="28" r="11" fill="#2c2825"/>
+          <circle cx="50" cy="54" r="30" fill="#fffdf8" stroke="#2c2825" stroke-width="3"/>
+          <ellipse cx="38" cy="50" rx="7" ry="9" transform="rotate(-15 38 50)" fill="#2c2825"/>
+          <ellipse cx="62" cy="50" rx="7" ry="9" transform="rotate(15 62 50)" fill="#2c2825"/>
+          <circle cx="39" cy="48" r="2.2" fill="#fff"/><circle cx="61" cy="48" r="2.2" fill="#fff"/>
+          <ellipse cx="50" cy="61" rx="4.5" ry="3" fill="#2c2825"/>
+          <path d="M44 68 Q50 73 56 68" stroke="#2c2825" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'red-panda',
+        label: 'Red Panda',
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+          <polygon points="22,36 26,16 42,28" fill="#c96846" stroke="#2c2825" stroke-width="2.5"/>
+          <polygon points="78,36 74,16 58,28" fill="#c96846" stroke="#2c2825" stroke-width="2.5"/>
+          <ellipse cx="50" cy="56" rx="31" ry="26" fill="#d97552" stroke="#2c2825" stroke-width="2.8"/>
+          <path d="M26 58 Q36 52 44 62 Q36 72 26 58 Z" fill="#fffdf8"/>
+          <path d="M74 58 Q64 52 56 62 Q64 72 74 58 Z" fill="#fffdf8"/>
+          <circle cx="39" cy="52" r="3.5" fill="#2c2825"/><circle cx="61" cy="52" r="3.5" fill="#2c2825"/>
+          <ellipse cx="50" cy="64" rx="5" ry="3.5" fill="#2c2825"/>
+        </svg>`
+      },
+      {
+        id: 'blooming-rose',
+        label: 'Blooming Rose',
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+          <path d="M50 56 V88" stroke="#4f7356" stroke-width="4" stroke-linecap="round"/>
+          <path d="M50 74 Q32 66 28 76 Q38 82 50 74" fill="#7fa087" stroke="#2c2825" stroke-width="2"/>
+          <circle cx="50" cy="40" r="24" fill="#e89b8c" stroke="#2c2825" stroke-width="2.5"/>
+          <circle cx="50" cy="40" r="16" fill="#f5c6bc" stroke="#2c2825" stroke-width="2"/>
+          <path d="M50 32 C56 32, 58 42, 50 45 C42 46, 40 34, 48 29 C58 25, 65 37, 58 47" fill="none" stroke="#2c2825" stroke-width="2" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'sunlit-flower',
+        label: 'Garden Daisy',
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+          <path d="M50 55 V88" stroke="#4f7356" stroke-width="4" stroke-linecap="round"/>
+          <g fill="#f7dc88" stroke="#2c2825" stroke-width="2">
+            <ellipse cx="50" cy="24" rx="7" ry="14"/><ellipse cx="50" cy="62" rx="7" ry="14"/>
+            <ellipse cx="31" cy="43" rx="14" ry="7"/><ellipse cx="69" cy="43" rx="14" ry="7"/>
+            <ellipse cx="36" cy="29" rx="10" ry="7" transform="rotate(45 36 29)"/>
+            <ellipse cx="64" cy="57" rx="10" ry="7" transform="rotate(45 64 57)"/>
+            <ellipse cx="64" cy="29" rx="10" ry="7" transform="rotate(-45 64 29)"/>
+            <ellipse cx="36" cy="57" rx="10" ry="7" transform="rotate(-45 36 57)"/>
+          </g>
+          <circle cx="50" cy="43" r="10" fill="#a66c2e" stroke="#2c2825" stroke-width="2.2"/>
+        </svg>`
+      },
+      {
+        id: 'mountain-valley',
+        label: 'Mountain Valley',
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+          <rect x="12" y="14" width="76" height="72" rx="10" fill="#e6eefc" stroke="#2c2825" stroke-width="2.5"/>
+          <circle cx="68" cy="30" r="8" fill="#f7dc88" stroke="#2c2825" stroke-width="1.8"/>
+          <polygon points="14,66 40,34 64,66" fill="#b8c4d9" stroke="#2c2825" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="44,66 66,40 86,66" fill="#9fb0cc" stroke="#2c2825" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M14 66 Q50 58 86 66 L86 84 L14 84 Z" fill="#8eb394" stroke="#2c2825" stroke-width="2"/>
+        </svg>`
+      },
+      {
+        id: 'ocean-sunset',
+        label: 'Sunset Ocean',
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
+          <rect x="12" y="14" width="76" height="72" rx="10" fill="#fae5d3" stroke="#2c2825" stroke-width="2.5"/>
+          <path d="M34 56 A16 16 0 0 1 66 56 Z" fill="#f2b866" stroke="#2c2825" stroke-width="2"/>
+          <rect x="13" y="56" width="74" height="29" rx="4" fill="#9ebce0" stroke="#2c2825" stroke-width="2"/>
+          <path d="M24 66 Q36 63 48 66 M54 74 Q66 71 78 74" stroke="#2c2825" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </svg>`
+      }
+    ];
+
+    // High score variable (persisted safely in localStorage)
+    let highScore = 0;
+    try {
+      const saved = localStorage.getItem('sketchbook_match_high_score');
+      if (saved) highScore = parseInt(saved, 10) || 0;
+    } catch (e) {
+      highScore = 0;
+    }
+
+    let currentScore = 0;
+    let moves = 0;
+    let matchedPairs = 0;
+    let flippedCards = [];
+    let isBoardLocked = false;
+
+    const memoryGrid = document.getElementById('memory-grid');
+    const highScoreDisplay = document.getElementById('high-score-display');
+    const currentScoreDisplay = document.getElementById('current-score-display');
+    const movesDisplay = document.getElementById('moves-display');
+    const winBanner = document.getElementById('game-win-banner');
+    const winText = document.getElementById('game-win-text');
+
+    function updateScoreUI() {
+      highScoreDisplay.textContent = `${highScore} pts`;
+      currentScoreDisplay.textContent = `${currentScore} pts`;
+      movesDisplay.textContent = moves;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initMemoryGame() {
+      // Reset game variables
+      currentScore = 0;
+      moves = 0;
+      matchedPairs = 0;
+      flippedCards = [];
+      isBoardLocked = false;
+      winBanner.classList.add('hidden');
+      updateScoreUI();
+
+      // Create 12 cards (6 pairs)
+      const deck = shuffleArray([...cardArtworks, ...cardArtworks]);
+
+      memoryGrid.innerHTML = deck.map((card, index) => `
+        <button 
+          type="button"
+          data-index="${index}"
+          data-id="${card.id}"
+          aria-label="Sketchbook card ${index + 1}"
+          class="memory-card perspective-1000 aspect-[4/4.3] w-full focus:outline-none group"
+        >
+          <div class="card-inner">
+            <!-- Card Front (Face Down Sketchbook Cover Pattern) -->
+            <div class="card-face bg-[#f4ebdc] border-2 border-[#3c3631] shadow-[2px_3px_0px_#3c3631] flex flex-col items-center justify-center p-2 group-hover:bg-[#ece0cb] transition">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#fffdf8] border border-[#3c3631] flex items-center justify-center">
+                <span class="font-hand text-2xl sm:text-3xl font-bold text-[#7fa087]">✎</span>
+              </div>
+              <span class="font-sketch text-xs sm:text-sm text-[#635b52] mt-1.5">Sketch</span>
+            </div>
+
+            <!-- Card Back (Face Up Artwork) -->
+            <div class="card-face card-back bg-[#fffdf8] border-2 border-[#3c3631] shadow-[2px_3px_0px_#3c3631] p-2 sm:p-3 flex flex-col items-center justify-between">
+              <div class="w-full flex-1 flex items-center justify-center overflow-hidden">
+                ${card.svg}
+              </div>
+              <span class="font-sketch text-xs sm:text-sm font-bold text-[#2c2825] leading-tight mt-1">${card.label}</span>
+            </div>
+          </div>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.memory-card').forEach(cardEl => {
+        cardEl.addEventListener('click', () => handleCardFlip(cardEl));
+      });
+    }
+
+    function handleCardFlip(cardEl) {
+      // Prevent flipping more than 2 cards at a time or re-clicking matched/flipped cards
+      if (
+        isBoardLocked ||
+        cardEl.classList.contains('card-flipped') ||
+        cardEl.classList.contains('card-matched') ||
+        flippedCards.length >= 2
+      ) {
+        return;
+      }
+
+      cardEl.classList.add('card-flipped');
+      flippedCards.push(cardEl);
+
+      if (flippedCards.length === 2) {
+        moves++;
+        isBoardLocked = true;
+
+        const [firstCard, secondCard] = flippedCards;
+        const isMatch = firstCard.dataset.id === secondCard.dataset.id;
+
+        if (isMatch) {
+          firstCard.classList.add('card-matched');
+          secondCard.classList.add('card-matched');
+          matchedPairs++;
+          // Award points (bonus for fewer moves)
+          currentScore += Math.max(50, 120 - moves * 4);
+          if (currentScore > highScore) {
+            highScore = currentScore;
+            try {
+              localStorage.setItem('sketchbook_match_high_score', String(highScore));
+            } catch (e) {}
+          }
+          updateScoreUI();
+          flippedCards = [];
+          isBoardLocked = false;
+
+          if (matchedPairs === cardArtworks.length) {
+            winText.textContent = `Sketchbook Complete! You matched all 6 pairs in ${moves} moves (${currentScore} pts)!`;
+            winBanner.classList.remove('hidden');
+          }
+        } else {
+          updateScoreUI();
+          // Flip both cards back over if they are not a pair
+          setTimeout(() => {
+            firstCard.classList.remove('card-flipped');
+            secondCard.classList.remove('card-flipped');
+            flippedCards = [];
+            isBoardLocked = false;
+          }, 850);
+        }
+      }
+    }
+
+    document.getElementById('reset-game-btn').addEventListener('click', initMemoryGame);
+    initMemoryGame();
+  </script>
+</body>
+</html>
