@@ -1,5 +1,7 @@
 # Orange-Belt-Sprint-9-Final-Project-TW-26
 
+<img src="sketchbook.png" alt="Hero image of sketchbook"
+
 The introduction section of my Sketchbook project has a nav bar at the top of the page with a logo and a shortcut to each page, an animation of someone drawing a flower, and the title.
 The 'About Me' section has my extracurriculars, my favorite colors, my favorite animals, and my favorite things to draw.
 In the 'My Art Gallery' section, there are things that I usually draw and some examples of them.
